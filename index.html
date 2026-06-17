@@ -47,7 +47,12 @@
       -webkit-tap-highlight-color: transparent;
     }
 
-    html,
+    html {
+      width: 100%;
+      min-height: 100%;
+      background-color: var(--color-bg);
+    }
+
     body {
       width: 100%;
       min-height: 100%;
@@ -55,9 +60,6 @@
       color: var(--color-text);
       font-family: var(--font-sans);
       overflow-x: hidden;
-      overflow-y: auto;
-      -webkit-overflow-scrolling: touch;
-      /* Momentum scroll for iOS */
       -webkit-font-smoothing: antialiased;
     }
 
@@ -162,13 +164,12 @@
 
     /* SECTIONS */
     section {
-      min-height: 100vh;
-      min-height: 100dvh;
+      min-height: 80vh; /* Static height bounds to prevent address bar resizing jumps */
       width: 100%;
       display: flex;
       align-items: center;
       position: relative;
-      padding: 8vh 1.8rem;
+      padding: 15vh 1.8rem;
       box-sizing: border-box;
     }
 
@@ -340,18 +341,13 @@
 
     /* HARDWARE ACCELERATED REVEAL CLASS (Active Line/Paragraph Focus) */
     .reveal-item {
-      opacity: 0.55;
-      /* Solid readable grey by default, never too faded */
-      transform: scale(0.99);
-      /* Gentle scale shift to prevent blurry text rendering in Safari */
-      will-change: opacity, transform;
-      transition: opacity 0.8s cubic-bezier(0.25, 1, 0.5, 1), transform 0.8s cubic-bezier(0.25, 1, 0.5, 1);
+      opacity: 0.55; /* Solid readable grey by default, never too faded */
+      will-change: opacity;
+      transition: opacity 0.6s cubic-bezier(0.25, 1, 0.5, 1);
     }
 
     .reveal-item.visible {
-      opacity: 1;
-      /* Fully illuminated pure white/gold when active */
-      transform: scale(1);
+      opacity: 1; /* Fully illuminated pure white/gold when active */
     }
 
 
