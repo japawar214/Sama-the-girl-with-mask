@@ -1,0 +1,727 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Sama</title>
+  <meta name="description" content="A personal letter to Sama.">
+
+  <!-- SEO & Favicon -->
+  <link rel="icon"
+    href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>✨</text></svg>">
+
+  <!-- Fonts: Cinzel (headers) & Montserrat (body) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Montserrat:ital,wght@0,300;0,400;0,500;1,300;1,400;1,500&display=swap"
+    rel="stylesheet">
+
+  <!-- Lenis smooth scrolling library -->
+  <script src="https://unpkg.com/@studio-freight/lenis@1.0.34/dist/lenis.min.js"></script>
+
+  <style>
+    /* PREMIUM MATTE COLOR PALETTE */
+    :root {
+      --color-gold: #dfc495;
+      /* Brighter luxury elegant gold */
+      --color-bg: #0c0b0e;
+      /* Deep graphite black */
+      --color-text: #ffffff;
+      /* Bright high-contrast white */
+      --color-text-dim: #d4d1da;
+      /* Highly legible bright grey */
+      --font-serif: 'Cinzel', serif;
+      --font-sans: 'Montserrat', sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      user-select: none;
+      -webkit-user-drag: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html,
+    body {
+      width: 100%;
+      height: 100%;
+      background-color: var(--color-bg);
+      color: var(--color-text);
+      font-family: var(--font-sans);
+      overflow-x: hidden;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      /* Momentum scroll for iOS */
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* PRELOADER SCREEN */
+    #preloader {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-color: var(--color-bg);
+      z-index: 100000;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 2.5rem;
+    }
+
+    .preloader-inner {
+      width: 100%;
+      max-width: 300px;
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+    }
+
+    .preloader-progress-bar {
+      width: 100%;
+      height: 1px;
+      background-color: rgba(255, 255, 255, 0.05);
+      position: relative;
+    }
+
+    .preloader-progress-line {
+      position: absolute;
+      top: 0;
+      left: 0;
+      height: 100%;
+      width: 0%;
+      background-color: var(--color-gold);
+    }
+
+    .preloader-meta {
+      display: flex;
+      justify-content: flex-end;
+      font-size: 0.65rem;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--color-text-dim);
+    }
+
+    .preloader-quote {
+      font-family: var(--font-serif);
+      font-size: 1.15rem;
+      font-style: italic;
+      line-height: 1.6;
+      color: var(--color-text);
+      opacity: 0;
+      transform: translateY(15px);
+      text-align: center;
+    }
+
+    /* SCROLL PROGRESS LINE */
+    #scroll-progress-container {
+      position: fixed;
+      left: calc(50% - 240px);
+      /* Aligns to left border of the 480px wrapper */
+      top: 0;
+      width: 1px;
+      height: 100%;
+      background-color: rgba(255, 255, 255, 0.03);
+      z-index: 100;
+      pointer-events: none;
+    }
+
+    #scroll-progress-line {
+      width: 100%;
+      height: 0%;
+      background-color: var(--color-gold);
+      transform-origin: top;
+    }
+
+    @media (max-width: 480px) {
+      #scroll-progress-container {
+        left: 0;
+      }
+    }
+
+    /* MOBILE CONTAINER FRAME */
+    #viewport-wrapper {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      max-width: 480px;
+      /* Locks layout to perfect mobile reading bounds */
+      margin: 0 auto;
+      min-height: 100%;
+      border-left: 1px solid rgba(255, 255, 255, 0.02);
+      border-right: 1px solid rgba(255, 255, 255, 0.02);
+    }
+
+    /* SECTIONS */
+    section {
+      min-height: 100vh;
+      min-height: 100dvh;
+      width: 100%;
+      display: flex;
+      align-items: center;
+      position: relative;
+      padding: 8vh 1.8rem;
+      box-sizing: border-box;
+    }
+
+    .section-container {
+      width: 100%;
+      position: relative;
+      z-index: 3;
+    }
+
+    .editorial-line {
+      width: 40px;
+      height: 1px;
+      background-color: var(--color-gold);
+      margin-bottom: 2rem;
+      opacity: 0.5;
+    }
+
+    /* ASYMMETRIC GRID ALIGNMENT */
+    .align-left {
+      text-align: left;
+    }
+
+    .align-left .editorial-line {
+      margin-left: 0;
+      margin-right: auto;
+    }
+
+    .align-right {
+      text-align: right;
+    }
+
+    .align-right .editorial-line {
+      margin-left: auto;
+      margin-right: 0;
+    }
+
+    .align-right .section-container {
+      padding-left: 8%;
+    }
+
+    .align-center {
+      text-align: center;
+    }
+
+    .align-center .editorial-line {
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    /* TYPOGRAPHY */
+    h1,
+    h2 {
+      font-family: var(--font-serif);
+      /* Cinzel */
+      font-weight: 400;
+      line-height: 1.25;
+      color: #ffffff;
+      letter-spacing: 0.03em;
+    }
+
+    .hero-title {
+      font-size: clamp(2.6rem, 10vw, 3.8rem);
+      margin-bottom: 1.8rem;
+    }
+
+    .large-heading {
+      font-size: clamp(1.75rem, 7vw, 2.4rem);
+      margin-bottom: 1.5rem;
+    }
+
+    .large-heading span {
+      font-style: italic;
+      color: var(--color-gold);
+      font-family: var(--font-sans);
+      /* Montserrat italic for span highlights */
+    }
+
+    .body-serif {
+      font-family: var(--font-sans);
+      /* Montserrat for readability */
+      font-size: clamp(1.15rem, 4.8vw, 1.35rem);
+      line-height: 1.65;
+      font-weight: 300;
+      color: var(--color-text);
+      font-style: italic;
+    }
+
+    .body-sans {
+      font-family: var(--font-sans);
+      /* Montserrat */
+      font-size: clamp(0.9rem, 4vw, 1.05rem);
+      line-height: 1.8;
+      font-weight: 300;
+      color: var(--color-text-dim);
+      letter-spacing: 0.01em;
+    }
+
+    .italic-highlight {
+      font-family: var(--font-sans);
+      /* Montserrat */
+      font-style: italic;
+      color: var(--color-gold);
+      font-weight: 500;
+    }
+
+    .paragraph-spacer {
+      margin-bottom: 1.5rem;
+    }
+
+    /* ART CANVAS BLOCK */
+    .canvas-card {
+      border: 1px solid rgba(223, 196, 149, 0.15);
+      /* Soft elegant gold outline */
+      background-color: rgba(255, 255, 255, 0.01);
+      border-radius: 4px;
+      padding: 2.2rem 1.6rem;
+      margin: 2rem 0;
+      text-align: center;
+    }
+
+    .canvas-card .body-serif {
+      line-height: 1.65;
+    }
+
+    /* SCROLL DOWN INDICATOR */
+    .scroll-down {
+      position: absolute;
+      bottom: 5vh;
+      left: 1.8rem;
+      display: flex;
+      align-items: center;
+      z-index: 10;
+      opacity: 0.5;
+    }
+
+    .scroll-down-line {
+      width: 1px;
+      height: 30px;
+      background-color: var(--color-text-dim);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .scroll-down-line::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-color: var(--color-gold);
+      transform: translateY(-100%);
+      animation: lineScroll 2.2s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+    }
+
+    @keyframes lineScroll {
+      0% {
+        transform: translateY(-100%);
+      }
+
+      80% {
+        transform: translateY(100%);
+      }
+
+      100% {
+        transform: translateY(100%);
+      }
+    }
+
+    /* HARDWARE ACCELERATED REVEAL CLASS (Active Line/Paragraph Focus) */
+    .reveal-item {
+      opacity: 0.55;
+      /* Solid readable grey by default, never too faded */
+      transform: scale(0.99);
+      /* Gentle scale shift to prevent blurry text rendering in Safari */
+      will-change: opacity, transform;
+      transition: opacity 0.8s cubic-bezier(0.25, 1, 0.5, 1), transform 0.8s cubic-bezier(0.25, 1, 0.5, 1);
+    }
+
+    .reveal-item.visible {
+      opacity: 1;
+      /* Fully illuminated pure white/gold when active */
+      transform: scale(1);
+    }
+
+
+
+    /* TOUCH SPARKLE ACCENTS */
+    .tap-sparkle {
+      position: fixed;
+      pointer-events: none;
+      z-index: 999999;
+      font-size: 20px;
+      line-height: 1;
+      color: var(--color-gold);
+      text-shadow: 0 0 8px rgba(223, 196, 149, 0.8);
+      will-change: transform, opacity;
+      animation: sparkleDrift 1.2s cubic-bezier(0.25, 1, 0.5, 1) forwards;
+    }
+
+    @keyframes sparkleDrift {
+      0% {
+        transform: translate3d(-50%, -50%, 0) scale(0.6) rotate(0deg);
+        opacity: 1;
+      }
+
+      100% {
+        transform: translate3d(calc(-50% + var(--drift-x, 0px)), calc(-50% - 90px), 0) scale(1.3) rotate(var(--drift-rotate, 30deg));
+        opacity: 0;
+      }
+    }
+
+    /* LENIS OVERRIDES */
+    html.lenis,
+    html.lenis body {
+      height: auto;
+    }
+
+    .lenis-smooth {
+      scroll-behavior: auto !important;
+    }
+
+    .lenis-smooth [data-lenis-prevent] {
+      overscroll-behavior: contain;
+    }
+
+    .lenis-stopped {
+      overflow: hidden;
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- Scroll Progress Indicator -->
+  <div id="scroll-progress-container">
+    <div id="scroll-progress-line"></div>
+  </div>
+
+  <!-- Preloader Screen -->
+  <div id="preloader">
+
+
+    <div class="preloader-inner">
+      <div class="preloader-meta">
+        <span id="preloader-percent">00</span>
+      </div>
+      <div class="preloader-progress-bar">
+        <div class="preloader-progress-line" id="preloader-line"></div>
+      </div>
+      <div class="preloader-quote" id="preloader-quote">
+        "You were the artist who painted those colors back onto the canvas."
+      </div>
+    </div>
+  </div>
+
+  <!-- VIEWPORT WRAPPER (Centered Mobile Container) -->
+  <div id="viewport-wrapper">
+
+    <!-- HERO SECTION -->
+    <section id="hero" class="align-left">
+      <div class="section-container">
+        <div class="editorial-line"></div>
+        <h1 class="hero-title reveal-item">Sama,</h1>
+        <p class="body-serif reveal-item">
+          I've been trying to put into words how I felt after seeing you again, and honestly, I'm not sure I'll do it
+          well.
+        </p>
+      </div>
+      <div class="scroll-down" id="hero-scroll-indicator">
+        <div class="scroll-down-line"></div>
+      </div>
+    </section>
+
+    <!-- SECTION 2 -->
+    <section id="kindness" class="align-right">
+      <div class="section-container">
+        <div class="editorial-line"></div>
+        <p class="body-sans reveal-item">
+          For years, whenever I thought about you, I remembered your <span class="italic-highlight">kindness</span>,
+          your <span class="italic-highlight">love for animals</span>, and the <span class="italic-highlight">calm and
+            happiness feeling</span>, I always had whenever we talked.
+        </p>
+      </div>
+    </section>
+
+    <!-- SECTION 3 -->
+    <section id="smile" class="align-left">
+      <div class="section-container">
+        <div class="editorial-line"></div>
+        <h2 class="large-heading reveal-item">Then yesterday <span>happened.</span></h2>
+
+        <p class="body-sans reveal-item paragraph-spacer">
+          For the first time, I saw your smile properly, <span class="italic-highlight">without a mask</span>, and I was
+          genuinely speechless for a moment.
+        </p>
+        <p class="body-sans reveal-item paragraph-spacer">
+          I don't think I said much because I was trying to process what I was seeing though my eyes could not stop and
+          said <span class="italic-highlight">you are too beautiful</span> even in that hardly 3 minutes moments.
+        </p>
+        <p class="body-sans reveal-item">
+          The person I had admired for so many years because of her heart suddenly had a smile that I couldn't stop
+          thinking about.
+        </p>
+      </div>
+    </section>
+
+    <!-- SECTION 4 -->
+    <section id="departure" class="align-right">
+      <div class="section-container">
+        <div class="editorial-line"></div>
+
+        <p class="body-sans reveal-item paragraph-spacer">
+          When you drove away, I couldn't take my eyes off you. Even after you made the U-turn, I found myself looking
+          for <span class="italic-highlight">one last glimpse</span> of you.
+        </p>
+        <p class="body-sans reveal-item paragraph-spacer">
+          What stayed with me most was your <span class="italic-highlight">final smile</span> and that <span
+            class="italic-highlight">little goodbye gesture</span>. It lasted only a second, but somehow it became my
+          favorite memory of the day.
+        </p>
+        <p class="body-sans reveal-item">
+          As your car disappeared into the distance, I was still hoping to catch one more glimpse of you before you were
+          gone. I know it sounds a bit silly, but I genuinely didn't want that moment to end.
+        </p>
+      </div>
+    </section>
+
+    <!-- SECTION 5 -->
+    <section id="canvas-section" class="align-center">
+      <div class="section-container">
+        <div class="editorial-line"></div>
+
+        <p class="body-sans reveal-item paragraph-spacer">
+          What surprised me most wasn't just seeing you again but It was how I felt afterwards.
+        </p>
+
+        <!-- Beautiful framed canvas card -->
+        <div class="canvas-card reveal-item">
+          <p class="body-serif" style="color: #ffffff; font-size: clamp(1.2rem, 5vw, 1.45rem);">
+            It's as if life had quietly lost some of its colors without me even realizing it. Then yesterday, you
+            appeared, and suddenly everything felt brighter again. You were the artist who painted those colors back
+            onto the canvas.
+          </p>
+        </div>
+
+        <p class="body-sans reveal-item">
+          After I got home, I kept thinking about our conversation, your laugh, your smile, and even the coffee I turned
+          down and our conversation at night for <span class="italic-highlight">23 minutes</span>, works the cherry on
+          top.
+        </p>
+      </div>
+    </section>
+
+    <!-- SECTION 6 -->
+    <section id="sleepless" class="align-left">
+      <div class="section-container">
+        <div class="editorial-line"></div>
+
+        <p class="body-sans reveal-item paragraph-spacer">
+          To be honest, I barely slept that night. I think I got only a couple of hours of sleep because my mind just
+          wouldn't switch off.
+        </p>
+        <p class="body-sans reveal-item paragraph-spacer">
+          It kept replaying the day over and over again, our conversation, seeing you after so long, that last smile,
+          and the thought that maybe I should have said yes to that coffee.
+        </p>
+        <p class="body-serif reveal-item">
+          For the first time in a very long while, I found myself lying awake, not because I was worried about
+          something, but because I was genuinely excited about someone.
+        </p>
+      </div>
+    </section>
+
+    <!-- SECTION 7 -->
+    <section id="happiness" class="align-right">
+      <div class="section-container">
+        <div class="editorial-line"></div>
+
+        <p class="body-sans reveal-item paragraph-spacer">
+          Maybe that's why this message exists.
+        </p>
+        <p class="body-sans reveal-item">
+          I'm not trying to rush anything, and I'm not expecting anything from you as of now maybe haha. I just wanted
+          you to know that seeing you again made me <span class="italic-highlight">genuinely happy</span>.
+        </p>
+      </div>
+    </section>
+
+    <!-- SECTION 8 -->
+    <section id="closing" class="align-center">
+      <div class="section-container">
+        <div class="editorial-line"></div>
+
+        <p class="body-serif reveal-item" style="margin-bottom: 2.2rem;">
+          After a very long time, I found myself smiling for no reason, replaying little moments in my head, and looking
+          forward to seeing someone again.
+        </p>
+
+        <h2 class="large-heading reveal-item" style="font-size: clamp(2.1rem, 9vw, 3rem); margin-bottom: 1.5rem;">
+          And that someone is <span>you.</span>
+        </h2>
+
+        <p class="body-serif reveal-item"
+          style="font-size: clamp(1.25rem, 5vw, 1.55rem); color: var(--color-gold); margin-bottom: 3.5rem;">
+          I'm really looking forward to seeing you again.
+        </p>
+
+        <p class="body-sans reveal-item"
+          style="font-size: 0.95rem; line-height: 1.7; opacity: 0.6; font-style: italic; max-width: 380px; margin: 0 auto;">
+          Written by the one whose hand touched yours for a brief handshake in 2023, when you brought Duggu to Surat.
+          The gentle, tender way you held her... you took my heart with you.
+        </p>
+      </div>
+    </section>
+
+  </div>
+
+  <script>
+    /* --- PRELOADER SIMULATED LOAD --- */
+    const preloaderLine = document.getElementById('preloader-line');
+    const preloaderPercent = document.getElementById('preloader-percent');
+    let loadedPercent = 0;
+
+    const loadTimer = setInterval(() => {
+      // Slower, organic increments (1% to 3%)
+      loadedPercent += Math.floor(Math.random() * 3) + 1;
+      if (loadedPercent >= 100) {
+        loadedPercent = 100;
+        clearInterval(loadTimer);
+        revealPage();
+      }
+      preloaderPercent.textContent = loadedPercent.toString().padStart(2, '0');
+      preloaderLine.style.width = loadedPercent + '%';
+    }, 45);
+
+    // Fade preloader quote in
+    setTimeout(() => {
+      const quote = document.getElementById('preloader-quote');
+      if (quote) {
+        quote.style.opacity = '1';
+        quote.style.transform = 'translateY(0)';
+        quote.style.transition = 'opacity 1.2s ease, transform 1.2s ease';
+      }
+    }, 250);
+
+    // Preloader Failsafe (locks loading animation to max 4 seconds)
+    setTimeout(() => {
+      revealPage();
+    }, 4000);
+
+    function revealPage() {
+      const preloader = document.getElementById('preloader');
+      if (preloader && preloader.style.display !== 'none') {
+        preloader.style.transition = 'opacity 1s cubic-bezier(0.25, 1, 0.5, 1)';
+        preloader.style.opacity = '0';
+        setTimeout(() => {
+          preloader.style.display = 'none';
+          triggerReveals();
+          initLenis();
+        }, 1000);
+      }
+    }
+
+    /* --- BUTTER-SMOOTH LENIS SCROLL INITIALIZATION --- */
+    let lenis;
+    function initLenis() {
+      lenis = new Lenis({
+        duration: 1.2,
+        easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)), // Smooth expo ease
+        syncTouch: true,   // Synchronize touch scroll on iPhone
+        smoothTouch: true,  // Enable cushioned touch scroll
+        touchMultiplier: 1.8
+      });
+
+      function raf(time) {
+        lenis.raf(time);
+        requestAnimationFrame(raf);
+      }
+      requestAnimationFrame(raf);
+    }
+
+    /* --- ACTIVE PARAGRAPH ILLUMINATION (Focus Mode) --- */
+    function triggerReveals() {
+      const revealItems = document.querySelectorAll('.reveal-item');
+
+      // Target the middle 40% height of screen for focusing active paragraph
+      const observerOptions = {
+        root: null,
+        rootMargin: '-32% 0px -32% 0px',
+        threshold: 0
+      };
+
+      const revealObserver = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+          } else {
+            // Soften opacity back to 35% when out of active reading focus zone
+            entry.target.classList.remove('visible');
+          }
+        });
+      }, observerOptions);
+
+      revealItems.forEach(item => {
+        revealObserver.observe(item);
+      });
+
+      // Illuminate first screen immediately
+      setTimeout(() => {
+        const heroItems = document.getElementById('hero').querySelectorAll('.reveal-item');
+        heroItems.forEach(el => el.classList.add('visible'));
+      }, 100);
+    }
+
+    /* --- SCROLL PROGRESS LINE TRACKER --- */
+    const progressLine = document.getElementById('scroll-progress-line');
+    window.addEventListener('scroll', () => {
+      const scrollHeight = document.documentElement.scrollHeight - window.innerHeight;
+      if (scrollHeight > 0) {
+        const scrollPercent = (window.scrollY / scrollHeight) * 100;
+        progressLine.style.height = `${scrollPercent}%`;
+      }
+    }, { passive: true });
+
+    /* --- INTERACTIVE TOUCH SPARKLES (Zero-Lag CSS Accents) --- */
+    document.addEventListener('click', (e) => {
+      spawnSparkle(e.clientX, e.clientY);
+    });
+
+    document.addEventListener('touchstart', (e) => {
+      const touch = e.touches[0];
+      spawnSparkle(touch.clientX, touch.clientY);
+    }, { passive: true });
+
+    function spawnSparkle(x, y) {
+      const el = document.createElement('div');
+      el.className = 'tap-sparkle';
+      const pool = ['✨', '💖', '✨', '♥', '✨', '🌸', '✨'];
+      el.textContent = pool[Math.floor(Math.random() * pool.length)];
+      el.style.left = `${x}px`;
+      el.style.top = `${y}px`;
+
+      // Random drift angle and rotation
+      const driftX = (Math.random() - 0.5) * 60; // -30px to 30px
+      const driftRotate = (Math.random() - 0.5) * 90; // -45deg to 45deg
+      el.style.setProperty('--drift-x', `${driftX}px`);
+      el.style.setProperty('--drift-rotate', `${driftRotate}deg`);
+
+      document.body.appendChild(el);
+      setTimeout(() => {
+        el.remove();
+      }, 1200);
+    }
+  </script>
+</body>
+
+</html>
