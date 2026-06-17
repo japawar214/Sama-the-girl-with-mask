@@ -50,7 +50,7 @@
     html,
     body {
       width: 100%;
-      height: 100%;
+      min-height: 100%;
       background-color: var(--color-bg);
       color: var(--color-text);
       font-family: var(--font-sans);
@@ -633,15 +633,20 @@
       }
     }
 
-    /* --- BUTTER-SMOOTH LENIS SCROLL INITIALIZATION --- */
+    /* --- BUTTER-SMOOTH LENIS SCROLL INITIALIZATION (DESKTOP ONLY) --- */
     let lenis;
     function initLenis() {
+      // Check if user is on a touch-enabled mobile device
+      const isTouch = ('ontouchstart' in window) || (navigator.maxTouchPoints > 0) || (navigator.msMaxTouchPoints > 0);
+      if (isTouch) {
+        // Let touch devices use their native, highly optimized 120Hz/60Hz momentum scrolling
+        return;
+      }
+
       lenis = new Lenis({
         duration: 1.2,
         easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)), // Smooth expo ease
-        syncTouch: true,   // Synchronize touch scroll on iPhone
-        smoothTouch: true,  // Enable cushioned touch scroll
-        touchMultiplier: 1.8
+        smoothWheel: true
       });
 
       function raf(time) {
